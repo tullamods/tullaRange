@@ -1,5 +1,5 @@
 --------------------------------------------------------------------------------
--- shared functions between the different implementations
+-- Action Buttion state queries
 --------------------------------------------------------------------------------
 
 local _, Addon = ...

@@ -3,6 +3,7 @@ local _, Addon = ...
 local L = Addon.L
 local AddonSettingsFrame = CreateFrame('Frame')
 local ColorChannels = { 'Red', 'Green', 'Blue', 'Opacity' }
+local tullaRange = C_AddOns.GetAddOnLocalTable('tullaRange')
 
 local function getRandomSpellIcon()
     if type(GetSpellBookItemTexture) == "function" then

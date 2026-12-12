@@ -11,7 +11,7 @@ Addon.Name = AddonName
 --------------------------------------------------------------------------------
 
 EventUtil.ContinueOnAddOnLoaded(AddonName, GenerateClosure(function(self, addonName)
-    -- add a handler for loading the settings panel
+    -- add a handler for loading the settings panel + callback registration
     self.frame = CreateFrame("Frame", nil, SettingsPanel)
     self.frame.owner = self
 
@@ -48,8 +48,8 @@ EventUtil.ContinueOnAddOnLoaded(AddonName, GenerateClosure(function(self, addonN
         }
     end
 
-    SlashCmdList[addonName] = showOptions
-    _G['SLASH_' .. addonName .. '1'] = '/' .. addonName:lower()
+    SlashCmdList[addonName:upper()] = showOptions
+    _G['SLASH_' .. addonName:upper() .. '1'] = '/' .. addonName:lower()
 
     -- enable the addon, this is defined in classic/modern
     if type(self.Enable) == "function" then
@@ -79,10 +79,10 @@ local function copyDefaults(tbl, defaults)
     return tbl
 end
 
-local function removeDefaults(tbl, defaults)
+local function wipeDefaults(tbl, defaults)
     for k, v in pairs(defaults) do
         if type(tbl[k]) == "table" and type(v) == "table" then
-            removeDefaults(tbl[k], v)
+            wipeDefaults(tbl[k], v)
             if next(tbl[k]) == nil then
                 tbl[k] = nil
             end
@@ -112,7 +112,7 @@ end
 function Addon:TrimSettings()
     local db = _G[DB_KEY]
     if db then
-        removeDefaults(db, self:GetDefaultSettings())
+        wipeDefaults(db, self:GetDefaultSettings())
     end
 end
 
@@ -162,5 +162,3 @@ function Addon:GetColor(state)
         return color[1], color[2], color[3], color[4], color.desaturate
     end
 end
-
-_G[AddonName] = Addon
