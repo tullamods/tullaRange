@@ -1,6 +1,6 @@
 # tullaRange release notes
 
-## 12.2.0
+## 12.2.2
 
 * Update TOCs for 12.1.7 and 12.2.0
 * Minor code cleanup
